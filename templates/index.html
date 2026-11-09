@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkLens | URL Risk Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="shell">
+        <header class="hero">
+            <div class="brand-mark">LL</div>
+            <p class="eyebrow">CYBERSECURITY • URL ANALYSIS</p>
+            <h1>Link<span>Lens</span></h1>
+            <p class="subtitle">Check a link for common warning signs before deciding whether to trust it.</p>
+        </header>
+
+        <section class="panel">
+            <h2>Analyse a website URL</h2>
+            <p class="muted">Paste the URL as text. This tool does not open or visit the website.</p>
+            <form method="POST" id="url-form">
+                <label for="url">Website address</label>
+                <div class="input-row">
+                    <input id="url" name="url" type="text" placeholder="example.com"
+                           value="{{ entered_url }}" autocomplete="url" required>
+                    <button type="submit">Analyse link <span aria-hidden="true">→</span></button>
+                </div>
+            </form>
+            <p class="hint">Try a familiar example such as <code>example.com</code>.</p>
+        </section>
+
+        {% if result %}
+        <section class="panel result-panel" aria-live="polite">
+            <div class="result-heading">
+                <div>
+                    <p class="eyebrow">ANALYSIS COMPLETE</p>
+                    <h2>Result</h2>
+                </div>
+                <div class="score-badge">
+                    <strong>{{ result.score }}</strong><span>/100</span>
+                </div>
+            </div>
+            <h3 class="risk-title">{{ result.level }}</h3>
+            <div class="meter"><div style="width: {{ result.score }}%"></div></div>
+            <h3 class="findings-title">What the checks found</h3>
+            <ul class="findings">
+                {% for item in result.results %}
+                <li><span class="bullet">•</span>{{ item }}</li>
+                {% endfor %}
+            </ul>
+            <p class="disclaimer"><strong>Important:</strong> This is a basic educational heuristic, not an AI verdict or a guarantee. A low score does not mean a site is safe, and a high score does not prove fraud. Verify important links through a trusted source.</p>
+        </section>
+        {% endif %}
+
+        <footer>Built with Python + Flask <span>•</span> Student cybersecurity project</footer>
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
